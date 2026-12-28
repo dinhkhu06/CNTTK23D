@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option csharp_namespace = "ConferenceTickets";
+package conference;
+
+service TicketService {
+  rpc RequestTickets (RequestTicketsRequest) returns (RequestTicketsReply);
+}
+
+message RequestTicketsRequest {
+  string organization = 1;
+  int32 ticket_count = 2;
+}
+
+message RequestTicketsReply {
+  string receipt_code = 1;
+}
